@@ -134,7 +134,7 @@ def get_client(
     Auto-builds headers from all available API keys if not provided.
 
     Args:
-        url: Weaviate cluster URL (default: from WEAVIATE_URL env var)
+        url: Weaviate database URL (default: from WEAVIATE_URL env var)
         api_key: Weaviate API key (default: from WEAVIATE_API_KEY env var)
         headers: Custom headers dict (default: auto-detected from env vars)
         verbose: Print connection status to stderr
@@ -194,7 +194,7 @@ def connect_client(
     IMPORTANT: Caller is responsible for calling client.close()
 
     Args:
-        url: Weaviate cluster URL (default: from WEAVIATE_URL env var)
+        url: Weaviate database URL (default: from WEAVIATE_URL env var)
         api_key: Weaviate API key (default: from WEAVIATE_API_KEY env var)
         headers: Custom headers dict (default: auto-detected from env vars)
         verbose: Print connection status to stderr

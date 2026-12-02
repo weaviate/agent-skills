@@ -14,7 +14,7 @@ Usage:
     uv run example_data.py --domain "domain_name" --nrows "number_of_rows" --vectorizer "vectorizer_name"
 
 Environment Variables:
-    WEAVIATE_URL: Weaviate Cloud cluster URL
+    WEAVIATE_URL: Weaviate Cloud database URL
     WEAVIATE_API_KEY: API key for authentication
     + Any provider API keys (OPENAI_API_KEY, COHERE_API_KEY, etc.) - auto-detected
 """

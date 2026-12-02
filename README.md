@@ -41,12 +41,12 @@ New to Weaviate? Run the interactive onboarding to set up your environment varia
 
 ### Weaviate Cloud
 
-It is recommended to create a free cluster in the [weaviate console](https://console.weaviate.cloud/signin?utm_source=github&utm_campaign=agent_skills).
+It is recommended to create a free database in the [weaviate console](https://console.weaviate.cloud/signin?utm_source=github&utm_campaign=agent_skills).
 
 ### Required Environment Variables
 
 ```bash
-export WEAVIATE_URL="https://your-cluster.weaviate.cloud"
+export WEAVIATE_URL="https://your-database.weaviate.cloud"
 export WEAVIATE_API_KEY="your-api-key"
 ```
 

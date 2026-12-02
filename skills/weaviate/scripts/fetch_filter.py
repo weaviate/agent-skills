@@ -19,7 +19,7 @@ Usage:
     uv run fetch_filter.py "JeopardyQuestion" --filters '[{"property": "round", "operator": "equal", "value": "Double Jeopardy!"}]'
 
 Environment Variables:
-    WEAVIATE_URL: Weaviate Cloud cluster URL
+    WEAVIATE_URL: Weaviate Cloud database URL
     WEAVIATE_API_KEY: API key for authentication
 """
 

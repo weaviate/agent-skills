@@ -13,7 +13,7 @@ Usage:
     uv run ask.py --query "your question" --collections "Collection1,Collection2" [--json]
 
 Environment Variables:
-    WEAVIATE_URL: Weaviate Cloud cluster URL
+    WEAVIATE_URL: Weaviate Cloud database URL
     WEAVIATE_API_KEY: API key for authentication
     + Any provider API keys (OPENAI_API_KEY, COHERE_API_KEY, etc.) - auto-detected
 """

@@ -25,7 +25,7 @@ from weaviate.classes.init import Auth
 
 # Use the official helper function for Weaviate Cloud
 client = weaviate.use_async_with_weaviate_cloud(
-    cluster_url="your-cluster.weaviate.cloud",  # Accepts hostname with or without https://
+    cluster_url="your-database.weaviate.cloud",  # Accepts hostname with or without https://
     auth_credentials=Auth.api_key("your-api-key"),
     headers={  # Note: parameter is "headers" not "additional_headers"
         "X-OpenAI-Api-Key": "sk-...",
@@ -80,7 +80,7 @@ auth = Auth.client_password(username="user", password="pass")
 
 # Usage
 client = weaviate.use_async_with_weaviate_cloud(
-    cluster_url="your-cluster.weaviate.cloud",
+    cluster_url="your-database.weaviate.cloud",
     auth_credentials=auth,
 )
 ```
@@ -179,7 +179,7 @@ async def get_weaviate_client(
 # Usage
 async def example():
     async with get_weaviate_client(
-        cluster_url="your-cluster.weaviate.cloud",
+        cluster_url="your-database.weaviate.cloud",
         api_key="your-key",
     ) as client:
         collections = await client.collections.list_all()
@@ -201,7 +201,7 @@ from contextlib import asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup: connect to Weaviate
     app.state.weaviate = weaviate.use_async_with_weaviate_cloud(
-        cluster_url="your-cluster.weaviate.cloud",
+        cluster_url="your-database.weaviate.cloud",
         auth_credentials=Auth.api_key("your-key"),
     )
     await app.state.weaviate.connect()
@@ -244,11 +244,11 @@ Both formats work with helper functions:
 ```python
 # ✅ Both accepted
 client = weaviate.use_async_with_weaviate_cloud(
-    cluster_url="https://cluster.weaviate.cloud"  # With scheme
+    cluster_url="https://database.weaviate.cloud"  # With scheme
 )
 
 client = weaviate.use_async_with_weaviate_cloud(
-    cluster_url="cluster.weaviate.cloud"  # Without scheme
+    cluster_url="database.weaviate.cloud"  # Without scheme
 )
 ```
 
@@ -275,29 +275,29 @@ await client.connect()
 # ❌ Wrong - manual port config causes conflicts with Weaviate Cloud
 client = WeaviateAsyncClient(
     connection_params=ConnectionParams.from_url(
-        url="https://cluster.weaviate.cloud",
+        url="https://database.weaviate.cloud",
         grpc_port=443,  # Conflict!
     )
 )
 
 # ✅ Correct - use helper function (handles ports automatically)
 client = weaviate.use_async_with_weaviate_cloud(
-    cluster_url="cluster.weaviate.cloud"
+    cluster_url="database.weaviate.cloud"
 )
 ```
 
 **Rule:** For Weaviate Cloud, always use `use_async_with_weaviate_cloud()` — it handles HTTP (443) and gRPC (50051) ports correctly.
 
-## Multi-Cluster Example
+## Multi-Database Example
 
-Managing connections to multiple Weaviate clusters:
+Managing connections to multiple Weaviate databases:
 
 ```python
 @asynccontextmanager
 async def get_multi_cluster_clients(
     clusters: dict[str, dict[str, str]]
 ) -> AsyncGenerator[dict[str, weaviate.WeaviateAsyncClient], None]:
-    """Connect to multiple Weaviate clusters.
+    """Connect to multiple Weaviate databases.
 
     Args:
         clusters: Dict of {cluster_id: {"url": "...", "api_key": "..."}}
@@ -305,7 +305,7 @@ async def get_multi_cluster_clients(
     clients = {}
 
     try:
-        # Connect to all clusters
+        # Connect to all databases
         for cluster_id, config in clusters.items():
             client = weaviate.use_async_with_weaviate_cloud(
                 cluster_url=config["url"],
@@ -366,7 +366,7 @@ import pytest
 @pytest.mark.asyncio
 async def test_weaviate_connection():
     async with get_weaviate_client(
-        cluster_url="test-cluster.weaviate.cloud",
+        cluster_url="test-database.weaviate.cloud",
         api_key="test-key",
     ) as client:
         collections = await client.collections.list_all()

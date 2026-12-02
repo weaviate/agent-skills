@@ -41,5 +41,5 @@ Use `/weaviate:query` instead to get raw objects without generated answer.
 ## Environment
 
 Requires:
-- `WEAVIATE_URL`: Weaviate Cloud cluster URL
+- `WEAVIATE_URL`: Weaviate Cloud database URL
 - `WEAVIATE_API_KEY`: API key for authentication

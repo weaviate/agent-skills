@@ -40,5 +40,5 @@ No other domains are supported.
 ## Environment
 
 Requires:
-- `WEAVIATE_URL`: Weaviate Cloud cluster URL
+- `WEAVIATE_URL`: Weaviate Cloud database URL
 - `WEAVIATE_API_KEY`: API key for authentication

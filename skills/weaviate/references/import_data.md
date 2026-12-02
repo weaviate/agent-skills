@@ -13,7 +13,7 @@ uv run SKILL_DIR/scripts/import.py "data.csv" --collection "CollectionName" [--m
 # Multiple files of the same format
 uv run SKILL_DIR/scripts/import.py a.csv b.csv c.csv --collection "CollectionName"
 
-# PDF — collection is created automatically on first run; appended to on subsequent runs; a first run that has to create the collection is refused on a free-tier cluster
+# PDF — collection is created automatically on first run; appended to on subsequent runs; a first run that has to create the collection is refused on a free-tier database
 uv run SKILL_DIR/scripts/import.py "document.pdf" --collection "CollectionName" [--image-field "doc_page"] [--batch-size 100] [--json]
 
 # Multiple PDFs into the same collection
@@ -60,7 +60,7 @@ uv run SKILL_DIR/scripts/import.py page1.pdf page2.pdf page3.pdf --collection "P
   - `doc_page` (or `--image-field` value): base64-encoded JPEG image of the page
   - `page_number`: 1-indexed page number (int)
   - `file_name`: PDF filename without extension (text)
-- The collection is **created automatically** with `multi2vec_weaviate` (`ModernVBERT/colmodernvbert` + MUVERA encoding) if it does not already exist. If the collection already exists, pages are appended to it — allowing multiple PDFs to be loaded into the same collection across multiple runs. A PDF import that has to create its collection is refused on a free-tier cluster; see [Free-Tier Clusters](../SKILL.md#free-tier-clusters).
+- The collection is **created automatically** with `multi2vec_weaviate` (`ModernVBERT/colmodernvbert` + MUVERA encoding) if it does not already exist. If the collection already exists, pages are appended to it — allowing multiple PDFs to be loaded into the same collection across multiple runs. A PDF import that has to create its collection is refused on a free-tier database; see [Free-Tier Databases](../SKILL.md#free-tier-databases).
 - Requires `poppler` to be installed on the system (for Mac, simply run `brew install poppler`)
 
 ## Type Conversion

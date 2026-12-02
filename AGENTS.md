@@ -13,7 +13,7 @@ If the user does not have an instance yet, direct them to the cloud console to r
 **Required:**
 
 ```bash
-WEAVIATE_URL="https://your-cluster.weaviate.cloud"
+WEAVIATE_URL="https://your-database.weaviate.cloud"
 WEAVIATE_API_KEY="your-api-key"
 ```
 
