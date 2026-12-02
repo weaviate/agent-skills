@@ -51,5 +51,5 @@ uv run ${CLAUDE_PLUGIN_ROOT}/skills/weaviate/scripts/keyword_search.py --query "
 ## Environment
 
 Requires:
-- `WEAVIATE_URL`: Weaviate Cloud cluster URL
+- `WEAVIATE_URL`: Weaviate Cloud database URL
 - `WEAVIATE_API_KEY`: API key for authentication

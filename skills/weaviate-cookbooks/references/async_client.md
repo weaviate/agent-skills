@@ -288,9 +288,9 @@ client = weaviate.use_async_with_weaviate_cloud(
 
 **Rule:** For Weaviate Cloud, always use `use_async_with_weaviate_cloud()` — it handles HTTP (443) and gRPC (50051) ports correctly.
 
-## Multi-Cluster Example
+## Multi-Database Example
 
-Managing connections to multiple Weaviate clusters:
+Managing connections to multiple Weaviate databases:
 
 ```python
 @asynccontextmanager

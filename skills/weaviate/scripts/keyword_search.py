@@ -12,7 +12,7 @@ Usage:
     uv run keyword_search.py --query "your query" --collection "CollectionName" [--limit 10] [--json]
 
 Environment Variables:
-    WEAVIATE_URL: Weaviate Cloud cluster URL
+    WEAVIATE_URL: Weaviate Cloud database URL
     WEAVIATE_API_KEY: API key for authentication
 """
 
