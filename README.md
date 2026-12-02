@@ -46,7 +46,7 @@ It is recommended to create a free database in the [weaviate console](https://co
 ### Required Environment Variables
 
 ```bash
-export WEAVIATE_URL="https://your-cluster.weaviate.cloud"
+export WEAVIATE_URL="https://your-database.weaviate.cloud"
 export WEAVIATE_API_KEY="your-api-key"
 ```
 
