@@ -20,14 +20,14 @@ Greet the user and give a brief overview of what this plugin can do:
 Then ask the user where they are in their journey:
 
 Use AskUserQuestion with these options:
-- **"Brand new to Weaviate"** — I don't have an account or cluster yet.
-- **"I have a cluster but it's empty"** — I have a Weaviate Cloud account but no data in it yet.
-- **"I have a cluster with data"** — I'm ready to start querying.
+- **"Brand new to Weaviate"** — I don't have an account or database yet.
+- **"I have a database but it's empty"** — I have a Weaviate Cloud account but no data in it yet.
+- **"I have a database with data"** — I'm ready to start querying.
 
 Route them accordingly:
 - Brand new → Continue to Step 2
-- Cluster but empty → Skip to Step 3
-- Cluster with data → Skip to Step 5
+- Database but empty → Skip to Step 3
+- Database with data → Skip to Step 5
 
 ## Sign Up for Weaviate Cloud
 
@@ -35,13 +35,13 @@ Guide the user through creating a Weaviate Cloud account:
 
 1. Direct them to **[Weaviate Cloud Console](https://console.weaviate.cloud/signin?utm_source=github&utm_campaign=agent_skills)** to register.
 2. Tell them to click either **"Sign in with Google"** or **"Sign in with GitHub"** to sign up.
-3. Once registered and logged into the dashboard, guide them to **create a free Sandbox cluster**:
-   - Click **"+ Create cluster"**
+3. Once registered and logged into the dashboard, guide them to **create a free Sandbox database**:
+   - Click **"+ Create database"**
    - Choose **Sandbox**
-   - Enter a cluster name and select a region
-   - Click **"Create cluster"** and wait for it to be ready (usually a few minute)
-4. Once the cluster is ready, they need two environment variables:
-   - **WEAVIATE_URL**: Copy the "REST Endpoint" URL shown under the "Endpoints" section in the cluster dashboard (ends with `.weaviate.cloud`)
+   - Enter a database name and select a region
+   - Click **"Create database"** and wait for it to be ready (usually a few minute)
+4. Once the database is ready, they need two environment variables:
+   - **WEAVIATE_URL**: Copy the "REST Endpoint" URL shown under the "Endpoints" section in the database dashboard (ends with `.weaviate.cloud`)
    - **WEAVIATE_API_KEY**: Go to **"API Keys"**  section and click "+ New key", once the Create API Key popup appears, add an API key name and select "admin" in the "Role(s)" dropdown. Click on "Create Key" and copy it as you will not be able to see it again.
 
 ### Setting Environment Variables
@@ -61,7 +61,7 @@ export WEAVIATE_URL="https://your-cluster-name.weaviate.cloud"
 export WEAVIATE_API_KEY="your-api-key-here"
 ```
 
-These are session-scoped — they only last until you close this terminal window, which is fine for sandbox clusters.
+These are session-scoped — they only last until you close this terminal window, which is fine for sandbox databases.
 
 **Step 3.** Relaunch Claude Code from the **same terminal** by running `claude`. It will automatically inherit the environment variables you just set.
 
@@ -71,13 +71,13 @@ These are session-scoped — they only last until you close this terminal window
 /weaviate:quickstart
 ```
 
-When it asks where you are in your journey, select **"I have a cluster but it's empty"** — this will skip the signup steps and take you straight to loading data.
+When it asks where you are in your journey, select **"I have a database but it's empty"** — this will skip the signup steps and take you straight to loading data.
 
 ---
 
 After presenting these steps, **stop here**. Do not continue to Step 3 or beyond — the user needs to exit and come back first.
 
-**If the user chose "I have a cluster but it's empty" or "I have a cluster with data" at the start** (meaning they already have credentials configured), verify the variables are available with a non-leaking check — do not echo actual values:
+**If the user chose "I have a database but it's empty" or "I have a database with data" at the start** (meaning they already have credentials configured), verify the variables are available with a non-leaking check — do not echo actual values:
 
 ```bash
 [ -z "$WEAVIATE_URL" ] && echo "WEAVIATE_URL is NOT set" || echo "WEAVIATE_URL is set"
@@ -108,7 +108,7 @@ Or suggest alternatives: `pip install uv` or `brew install uv`.
 
 ## Load Data
 
-Ask the user how they want to get data into their cluster:
+Ask the user how they want to get data into their database:
 
 Use AskUserQuestion with these options:
 - **"Load sample data"** — I want to try example datasets to explore the plugin.
@@ -230,7 +230,7 @@ Now that setup is complete, walk the user through a hands-on demo of the key com
 
 ### a. List Collections
 
-Show them what's in their cluster:
+Show them what's in their database:
 
 ```
 /weaviate:collections
