@@ -2,6 +2,10 @@
 
 # Weaviate Agent Skills
 
+<!-- yarkr:badges:start -->
+[![Indexed on Yarkr](https://api.yarkr.com/functions/v1/api/api/v1/badges/repos/weaviate/agent-skills/version.svg)](https://yarkr.com/arks/weaviate/agent-skills)
+<!-- yarkr:badges:end -->
+
 Agent Skills to help developers build and use AI agents with Weaviate more effectively. Each skill is a  folder containing instructions, scripts, and resources that agents like Claude Code, Cursor, GitHub Copilot, and others can discover to work more accurately and efficiently
 
 Works with any agent that supports the [Agent Skills](https://agentskills.io/home#adoption) format.
@@ -28,6 +32,40 @@ git clone https://github.com/weaviate/agent-skills.git
 cd agent-skills
 claude --plugin-dir .
 ```
+
+<!-- yarkr:install:start -->
+## Install with Yarkr
+
+This repo is indexed on [Yarkr](https://yarkr.com/arks/weaviate/agent-skills) as the ark [weaviate/agent-skills](https://yarkr.com/arks/weaviate/agent-skills), so its skills install into Claude Code, Codex, Cursor and other agent harnesses with one command.
+
+### CLI
+
+Install the whole ark, which Yarkr keeps equal to this repo:
+
+```bash
+npx yarkr-cli sync weaviate/agent-skills
+```
+
+Or add individual skills:
+
+```bash
+npx yarkr-cli add skill:weaviate/agent-skills/weaviate
+npx yarkr-cli add skill:weaviate/agent-skills/weaviate-best-practices
+npx yarkr-cli add skill:weaviate/agent-skills/weaviate-cookbooks
+```
+
+No Node.js? `curl -fsSL https://yarkr.com/install.sh | sh` (macOS, Linux) or `irm https://yarkr.com/install.ps1 | iex` (Windows PowerShell) installs `yarkr` as a standalone binary; then type `yarkr` in place of `npx yarkr-cli`.
+
+### MCP
+
+Connect your agent to the ark over MCP:
+
+```bash
+npx yarkr-cli mcp add weaviate/agent-skills
+```
+
+Or point any MCP client at `https://api.yarkr.com/functions/v1/api/mcp/o/weaviate/agent-skills`.
+<!-- yarkr:install:end -->
 
 ## Quickstart
 
