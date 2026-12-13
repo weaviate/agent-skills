@@ -86,6 +86,15 @@ VECTORIZER_MAP = {
 }
 
 
+def capitalize_first(name: str) -> str:
+    """Uppercase only the first letter, keeping the rest as typed.
+
+    str.capitalize() would also lowercase the rest, turning
+    'articleChunks' into 'Articlechunks'.
+    """
+    return name[:1].upper() + name[1:]
+
+
 def parse_property(prop_dict: dict) -> Property:
     """
     Parse a property definition from a dictionary.
@@ -207,13 +216,16 @@ def main(
             raise typer.Exit(1)
 
         # Validate collection name (should start with uppercase)
+        if not name.strip():
+            print("Error: Collection name cannot be empty", file=sys.stderr)
+            raise typer.Exit(1)
         if not name[0].isupper():
             print(
                 f"Warning: Collection name '{name}' should start with an uppercase letter "
                 f"(GraphQL naming convention).",
                 file=sys.stderr,
             )
-            name = name.capitalize()
+            name = capitalize_first(name)
             print(f"Using '{name}' instead.", file=sys.stderr)
 
         # Parse properties JSON
