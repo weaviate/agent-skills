@@ -5,7 +5,7 @@ Get statistical insights, aggregation metrics, and sample data from a collection
 ## Usage
 
 ```bash
-uv run SKILL_DIR/scripts/explore_collection.py "CollectionName" [--limit 5] [--no-metrics] [--json]
+uv run SKILL_DIR/scripts/explore_collection.py "CollectionName" [--limit 5] [--no-metrics] [--tenant NAME] [--json]
 ```
 
 ## Parameters
@@ -15,6 +15,7 @@ uv run SKILL_DIR/scripts/explore_collection.py "CollectionName" [--limit 5] [--n
 | `name` | — | Yes (positional) | — | Collection name |
 | `--limit` | `-l` | No | `5` | Number of sample objects to show |
 | `--no-metrics` | — | No | `false` | Skip calculating individual property metrics (faster) |
+| `--tenant` | `-t` | For multi-tenant collections | — | Tenant to explore. Multi-tenant collections reject requests without one; the error lists existing tenants |
 | `--json` | — | No | `false` | Output in JSON format |
 
 ## Metrics by Data Type
@@ -47,4 +48,10 @@ More samples, skip metrics:
 
 ```bash
 uv run SKILL_DIR/scripts/explore_collection.py "Products" --limit 20 --no-metrics
+```
+
+Explore one tenant of a multi-tenant collection:
+
+```bash
+uv run SKILL_DIR/scripts/explore_collection.py "Documents" --tenant acme
 ```

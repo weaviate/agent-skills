@@ -10,6 +10,7 @@ Explore a Weaviate collection's data: metrics, unique values (top occurrences), 
 
 Usage:
     uv run explore_collection.py "CollectionName" [--limit 5] [--no-metrics] [--json]
+    uv run explore_collection.py "CollectionName" --tenant tenantA   # multi-tenant collections
 
 Environment Variables:
     WEAVIATE_URL: Weaviate Cloud database URL
@@ -86,6 +87,40 @@ def get_metrics_for_property(prop_name: str, data_type: DataType | str) -> Metri
     return None
 
 
+def resolve_collection(client, name: str, config, tenant: str | None):
+    """Return the collection handle to query, scoped to a tenant when needed.
+
+    Multi-tenant collections reject any aggregate or fetch call that has no
+    tenant, so fail early with a message that says what to do.
+
+    Raises:
+        ValueError: If --tenant is missing, unknown, or not applicable.
+    """
+    collection = client.collections.use(name)
+    mt = config.multi_tenancy_config
+    multi_tenant = bool(mt and mt.enabled)
+
+    if not multi_tenant:
+        if tenant:
+            raise ValueError(
+                f"Collection '{name}' does not have multi-tenancy enabled; "
+                f"drop --tenant."
+            )
+        return collection
+
+    if not tenant:
+        existing = sorted(collection.tenants.get().keys())
+        shown = ", ".join(existing[:10]) or "none yet"
+        more = f" (+{len(existing) - 10} more)" if len(existing) > 10 else ""
+        raise ValueError(
+            f"Collection '{name}' has multi-tenancy enabled. "
+            f"Pass --tenant NAME. Existing tenants: {shown}{more}"
+        )
+    if not collection.tenants.exists(tenant):
+        raise ValueError(f"Tenant '{tenant}' not found in collection '{name}'.")
+    return collection.with_tenant(tenant)
+
+
 @app.command()
 def main(
     name: str = typer.Argument(..., help="Collection name"),
@@ -94,6 +129,12 @@ def main(
     ),
     no_metrics: bool = typer.Option(
         False, "--no-metrics", help="Skip calculating metrics (faster)"
+    ),
+    tenant: str = typer.Option(
+        None,
+        "--tenant",
+        "-t",
+        help="Tenant to explore (required for multi-tenant collections)",
     ),
     json_output: bool = typer.Option(False, "--json", help="Output in JSON format"),
 ):
@@ -104,8 +145,8 @@ def main(
                 print(f"Error: Collection '{name}' not found.", file=sys.stderr)
                 raise typer.Exit(1)
 
-            collection = client.collections.use(name)
-            config = collection.config.get()
+            config = client.collections.use(name).config.get()
+            collection = resolve_collection(client, name, config, tenant)
 
             # 1. Fetch Aggregation Metrics
             metrics_data = {}
@@ -220,6 +261,7 @@ def main(
             # 3. Output
             result = {
                 "collection": name,
+                "tenant": tenant,
                 "total_count": total_count,
                 "metrics": metrics_data,
                 "sample_objects": sample_objects,
@@ -230,6 +272,8 @@ def main(
             else:
                 # Markdown Output
                 print(f"## Collection Explorer: {name}\n")
+                if tenant:
+                    print(f"**Tenant:** {tenant}")
                 print(f"**Total Objects:** {total_count}")
 
                 if metrics_data:
