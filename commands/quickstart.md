@@ -57,7 +57,7 @@ Present the user with the exact steps below. Format them clearly as a numbered c
 **Step 2.** In your terminal, run these two commands (replace the placeholder values with the REST Endpoint URL and API key you copied from the Weaviate Cloud dashboard):
 
 ```bash
-export WEAVIATE_URL="https://your-cluster-name.weaviate.cloud"
+export WEAVIATE_URL="https://your-database.weaviate.cloud"
 export WEAVIATE_API_KEY="your-api-key-here"
 ```
 
